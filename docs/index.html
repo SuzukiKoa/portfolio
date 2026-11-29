@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鈴木 瑚亜 | ゲームプログラマー ポートフォリオ</title>
+<meta name="description" content="日本工学院北海道専門学校 ゲーム専攻 鈴木瑚亜のポートフォリオ。3D弾幕アクション「3DdanmakuAction」(Unity / DirectX)。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E1624;--bg:#F5F7FA;--card:#fff;--line:#D5DCE8;--text:#1B2433;--sub:#566178;--blue:#2F5BEA;--red:#E5384F;--cyan:#19D3E6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.8}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+h2{font-size:1.6rem;margin-bottom:28px;padding-left:14px;border-left:6px solid var(--blue)}
+h3{font-size:1.1rem;margin-bottom:8px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:24px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 12px;border-radius:99px;background:#E4EBFD;color:var(--blue);margin:0 6px 6px 0}
+.btn{display:inline-block;padding:10px 22px;border-radius:99px;border:2px solid #fff;font-weight:700;text-decoration:none;font-size:.95rem}
+.btn.fill{background:var(--cyan);border-color:var(--cyan);color:var(--ink)}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:10}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+header nav a{margin-left:22px;text-decoration:none;font-size:.9rem;color:#B8C3D9}
+header nav a:hover{color:#fff}
+.hero{background:var(--ink);color:#fff;padding:56px 0 0}
+.hero h1{font-size:2.4rem;line-height:1.3;margin:8px 0 14px}
+.hero p{color:#B8C3D9;max-width:640px}
+.hero .btns{margin:24px 0 40px;display:flex;gap:12px;flex-wrap:wrap}
+.hero img{width:100%;border-radius:12px 12px 0 0}.kv{position:relative}.kvt{position:absolute;left:4%;bottom:7%;color:#fff}.kvt span{display:inline-block;background:var(--red);padding:2px 12px;font-size:clamp(.6rem,1.4vw,.9rem);font-weight:700;letter-spacing:.08em}.kvt b{display:block;font-size:clamp(1.3rem,5vw,3.4rem);line-height:1.1;margin-top:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--sub);font-size:.95rem;margin-bottom:18px}
+.shots{grid-template-columns:repeat(4,1fr);gap:10px}
+.shots img{border-radius:6px;border:2px solid var(--line)}
+.shots.dx{grid-template-columns:repeat(3,1fr)}
+.lbl{font-weight:700;margin:26px 0 10px}
+pre{background:var(--ink);color:#E6ECF7;padding:16px;border-radius:8px;overflow-x:auto;font-size:.82rem;line-height:1.6}
+pre b{color:var(--cyan);font-weight:500}
+.sub{color:var(--sub);font-size:.92rem}
+ul.plain{list-style:none}ul.plain li{padding-left:1.2em;position:relative}ul.plain li::before{content:"";position:absolute;left:0;top:.8em;width:7px;height:7px;border-radius:50%;background:var(--red)}
+footer{background:var(--ink);color:#B8C3D9;padding:32px 0;font-size:.88rem}
+@media(max-width:800px){.g2,.g3{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:1.8rem}header nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><strong>鈴木Works</strong>
+<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#works">Works</a><a href="#problems">Problem Solving</a><a href="#articles">Articles</a><a href="#contact">Contact</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+<p>日本工学院北海道専門学校 ITスペシャリスト科 ゲーム専攻 3年</p>
+<h1>鈴木 瑚亜<br>ゲームプログラマー志望</h1>
+<p>Unityで遊びを検証し、DirectX(C++)で作り直す。3D弾幕アクションを題材に、描画・当たり判定・処理の仕組みまで自分で組む開発をしています。</p>
+<div class="btns">
+<!-- TODO: GitHubのURLを設定 -->
+<a class="btn fill" href="#" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="#works">作品を見る</a></div>
+<div class="kv"><img src="images/keyvisual.svg" alt="3DdanmakuActionのキービジュアル。立方体のボスと、シアンの自機、赤い弾幕" width="1200" height="675"><div class="kvt"><span>3D BULLET-HELL ACTION</span><b>3DdanmakuAction</b></div></div>
+</div></div>
+
+<section id="about"><div class="wrap">
+<h2>About</h2>
+<div class="grid">
+<div class="card"><h3>自己紹介</h3>
+<p>鈴木 瑚亜(Koa Suzuki)。北海道在住。日本工学院北海道専門学校 ITスペシャリスト科 ゲーム専攻の3年で、ゲームプログラマーを志望しています。研究テーマは「DirectXを用いたゲーム開発」で、Unityで作ったゲームをDirectX環境へ移すことで、描画や処理の中身を学んできました。</p></div>
+</div></div></section>
+
+<section id="skills" style="background:#fff;border-block:2px solid var(--line)"><div class="wrap">
+<h2>Skills</h2>
+<div class="grid g3">
+<div class="card"><h3>言語</h3><p><span class="tag">C#</span><span class="tag">C++</span></p><p class="sub">ゲーム制作で1〜2年使用。基本的なゲームを制作できます。</p></div>
+<div class="card"><h3>ツール</h3><p><span class="tag">Unity</span><span class="tag">DirectX(DxLib)</span><span class="tag">Git / GitHub</span></p><p class="sub">Unityで仕様を検証し、DirectXで作り直す開発に使用。</p></div>
+<div class="card"><h3>資格</h3><p class="sub">基本情報技術者試験 合格<br>情報検定 情報活用試験 3〜1級<br>情報検定 情報システム試験(基本 / プログラミング / システムデザイン)</p></div>
+</div></div></section>
+
+<section id="works"><div class="wrap">
+<h2>Works</h2>
+<div class="card">
+<h3 style="font-size:1.4rem">3DdanmakuAction(3D弾幕アクション)</h3>
+<div class="meta"><span>担当:企画・設計・コーディング・デザイン</span><span>Unity版:2025年5月〜2026年7月 / DirectX版:2025年9月〜</span></div>
+<p>ボスを画面中央、プレイヤーを画面下に置き、3D空間を動き回って弾幕を避けながら殴るアクションゲーム。ボスは3体で、それぞれ複数の弾幕パターンを持ちます。</p>
+<div style="margin-top:14px"><span class="tag">Unity / C#</span><span class="tag">DirectX(DxLib) / C++</span><span class="tag">GitHub</span></div>
+
+<h3 style="margin-top:26px">目的・背景</h3>
+<p>Unityで制作したゲームのDirectXへの移行を通じて、DirectXでのゲーム制作の手法を学ぶため。</p>
+<h3 style="margin-top:26px">開発の進め方</h3>
+<p>最初からDirectXで作るのは敷居が高く、試行錯誤も重くなります。そこで操作感や弾幕の面白さはイテレーションの速い<strong>Unityで確かめ</strong>、固まった仕様を<strong>DirectX(C++)で作り直す</strong>流れにしました。</p>
+
+<h3 style="margin-top:26px">DirectX版の実装範囲</h3>
+<ul class="plain">
+<li>プレイヤーの全アクション(移動・ジャンプ・ダッシュ・攻撃・無敵・ノックバック)</li>
+<li>ボス3体と全攻撃パターン(通常弾、ロング弾、リンク弾、予測線)</li>
+<li>当たり判定管理、カメラ、影つきの床描画、ゲージUI、シーン管理、サウンド</li>
+<li>未対応:床の質感(ノーマルマップ)など描画の一部</li></ul>
+
+<p class="lbl">タイトル・セレクト画面</p>
+<div class="grid shots dx" style="grid-template-columns:repeat(2,1fr)"><img src="images/title.webp" alt="タイトル画面。Startボタン" loading="lazy"><img src="images/select.webp" alt="ボスセレクト画面。1・2・3のボタン" loading="lazy"></div>
+<p class="lbl">Unity版</p>
+<div class="grid shots">
+<img src="images/unity-1.webp" alt="Unity版のプレイ画面1" loading="lazy"><img src="images/unity-2.webp" alt="Unity版のプレイ画面2" loading="lazy"><img src="images/unity-3.webp" alt="Unity版のプレイ画面3" loading="lazy"><img src="images/unity-4.webp" alt="Unity版のプレイ画面4" loading="lazy">
+<img src="images/unity-5.webp" alt="Unity版のプレイ画面5" loading="lazy"><img src="images/unity-6.webp" alt="Unity版のプレイ画面6" loading="lazy"><img src="images/unity-7.webp" alt="Unity版のプレイ画面7" loading="lazy"></div>
+<p class="lbl">DirectX版</p>
+<div class="grid shots dx">
+<img src="images/dx-1.webp" alt="DirectX版のプレイ画面。弾の海と赤い予測線" loading="lazy"><img src="images/dx-2.webp" alt="DirectX版のプレイ画面。ロング弾" loading="lazy"><img src="images/dx-3.webp" alt="DirectX版のプレイ画面。リンク弾" loading="lazy"></div>
+</div></div></section>
+
+<section id="problems" style="background:#fff;border-top:2px solid var(--line)"><div class="wrap">
+<h2>Problem Solving</h2>
+<div class="card" style="margin-bottom:20px">
+<h3>Unityのコルーチンを、DirectXで自前実装した</h3>
+<p><strong>課題:</strong>Unityの弾幕は、コルーチンの<code>yield return</code>で「撃つ→待つ→撃つ」と書いていました。DirectX(C++)にはこの仕組みがなく、そのままでは移植できませんでした。</p>
+<p><strong>対応:</strong>仕組みを読み解き、「実行する(Do)」と「待つ(Wait)」の2種類のステップを並べ、毎フレームのUpdateで進めるTimelineクラスに置き換えました。Doは即座に消化し、Waitに当たったら時間が経つまでそこで止まります。</p>
+<p><strong>結果:</strong>ボス3体の攻撃を、Unity版とほぼ同じ書き方で再現できました。</p>
+<p class="lbl">Unity版(コルーチン)</p>
+<pre><b>yield return</b> new WaitForSeconds(0.5f);
+NWayShot(5, 30f, 0f, d1);
+<b>yield return</b> new WaitForSeconds(0.5f);</pre>
+<p class="lbl">DirectX版(Timeline)</p>
+<pre>timeline_.<b>Wait</b>(0.5f);
+timeline_.<b>Do</b>([this]() { NWayShot(5, 30.0f, 0.0f, *sanbaiD1_); });
+timeline_.<b>Wait</b>(0.5f);</pre>
+<p class="lbl">Timeline::Update(抜粋)</p>
+<pre>while (currentStep_ &lt; steps_.size()) {
+    Step&amp; step = steps_[currentStep_];
+    if (step.type == StepType::Action) {      <b>// Doは即実行して次へ</b>
+        step.action(); currentStep_++;
+    } else {
+        timer_ += deltaTime;                  <b>// Waitは時間が経つまで待つ</b>
+        if (timer_ &gt;= step.duration) { timer_ = 0.0f; currentStep_++; }
+        else break;
+    }
+}</pre></div>
+
+<div class="grid g3">
+<div class="card"><h3>戦闘バランスの穴を潰した</h3>
+<p class="sub">連打が強すぎ、ジャンプでボスの周りを回るとノーダメージで殴り続けられました。判定縮小・周回不能化・衝撃波・後隙の4案から、攻撃後隙、被弾時の無敵とノックバック、「接地中かつ非無敵時のみ攻撃可」を実装。さらに連打方式を試作したうえで、テストプレイの負担と設計意図から「一撃で倒す」方針に切り替えました。</p></div>
+<div class="card"><h3>ステージ外周をコストで選んだ</h3>
+<p class="sub">円形のフィールドの外に出られ、弾も飛び続けました。穴型の当たり判定を作る案と、判定を組み合わせる案はコストが高いため見送り、プレイヤーの移動範囲と弾の移動距離に制限をかける方式にしました。</p></div>
+<div class="card"><h3>スコープを切る判断をした</h3>
+<p class="sub">Unity版の開発が終わらなくなったため打ち止めにしてDirectXへ移行。DirectX版でもノーマルマップはシェーダーが絡むため対象から外し、完成を優先しました。作り込みより、動くものを仕上げる判断を重ねています。</p></div>
+</div></div></section>
+
+<section id="articles" style="background:#fff;border-block:2px solid var(--line)"><div class="wrap">
+<h2>Articles</h2>
+<p class="sub" style="margin-bottom:18px">3DdanmakuActionの実装から、仕組みを説明できる3つの技術を解説しています。</p>
+<div class="grid g3">
+<a class="card" href="articles/timeline.html" style="text-decoration:none"><h3>自作Timeline</h3><p class="sub">Unityのコルーチンを、DirectX(C++)で自前実装した話。</p></a>
+<a class="card" href="articles/link-bullet.html" style="text-decoration:none"><h3>リンク弾の設計</h3><p class="sub">ポインタではなくIDで弾を管理し、安全に追従させる。</p></a>
+<a class="card" href="articles/collision.html" style="text-decoration:none"><h3>当たり判定管理</h3><p class="sub">Enter / Stay / Exit を自作し、箱と球を判定する。</p></a>
+</div></div></section>
+
+<section id="contact"><div class="wrap">
+<h2>Contact</h2>
+<div class="card">
+<p>ご連絡はこちらからお願いします。</p>
+<p style="margin-top:10px">
+<!-- TODO: GitHub / メール等のURLを設定 -->
+<a href="#" target="_blank" rel="noopener"><strong>GitHub</strong></a></p></div>
+</div></section>
+
+<footer><div class="wrap">&copy; 2026 Koa Suzuki. 日本工学院北海道専門学校 ITスペシャリスト科 ゲーム専攻</div></footer>
+</body>
+</html>

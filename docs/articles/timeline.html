@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unityのコルーチンを、DirectXで自前実装する | 鈴木Works</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css"></head><body>
+<div class="top"><a href="../index.html#articles">← 鈴木Works に戻る</a></div>
+<main><p class="lead" style="margin:0">3DdanmakuAction 解説記事</p><h1>Unityのコルーチンを、DirectXで自前実装する</h1><p class="lead">Unityでは<code>yield return</code>で書けた弾幕の流れを、C++で同じ見た目の書き方にするために作ったTimelineクラスの解説です。</p>
+<h2>課題</h2>
+<p>ボスの弾幕は「撃つ → 0.5秒待つ → 撃つ」という流れの連続です。Unityではコルーチンの<code>yield return new WaitForSeconds()</code>で素直に書けました。DirectX(DxLib/C++)にはこの仕組みがないため、そのままでは移植できません。</p>
+<h2>考え方</h2>
+<p>コルーチンがやっていることは、「関数の途中で止まり、時間が経ったら続きから再開する」ことです。これを、処理を<strong>ステップの列</strong>に分けて持つ形で置き換えました。ステップは2種類だけです。</p>
+<p><code>Do</code>:処理を1回実行する。<code>Wait</code>:指定した秒数が経つまで次に進まない。</p>
+<h2>使い方</h2>
+<p>Unity版とDX版を並べると、構造がほぼ1対1で対応します。</p>
+<pre><b>// Unity</b>
+<b>yield return</b> new WaitForSeconds(0.5f);
+NWayShot(5, 30f, 0f, d1);
+<b>yield return</b> new WaitForSeconds(0.5f);
+
+<b>// DirectX</b>
+timeline_.<b>Wait</b>(0.5f);
+timeline_.<b>Do</b>([this]() { NWayShot(5, 30.0f, 0.0f, *sanbaiD1_); });
+timeline_.<b>Wait</b>(0.5f);</pre>
+<p>処理は<code>std::function</code>(ラムダ式)で渡します。弾のデータなど、後のステップでも使う値は、ラムダの外のメンバ変数に持たせています。</p>
+<h2>実装</h2>
+<p>毎フレームの<code>Update</code>で、現在のステップから順に進めます。Doは即座に消化して次へ、Waitに当たったらタイマーを進め、時間が経つまでその場で止まります。</p>
+<pre>while (currentStep_ &lt; steps_.size()) {
+    Step&amp; step = steps_[currentStep_];
+    if (step.type == StepType::Action) {
+        step.action(); currentStep_++;          <b>// Doは即実行して次へ</b>
+    } else {
+        timer_ += deltaTime;                    <b>// Waitは時間が経つまで待つ</b>
+        if (timer_ &gt;= step.duration) { timer_ = 0.0f; currentStep_++; }
+        else break;
+    }
+}</pre>
+<p>ポイントは、Waitの手前で<code>break</code>してUpdateを抜けること。次のフレームは同じステップから再開するので、「止まって、続きから動く」動きになります。</p>
+<h2>結果と振り返り</h2>
+<p>ボス3体の全ての攻撃を、この書き方で再現できました。Unity版とDX版で攻撃の流れの見た目がほぼ同じなので、Unityで調整した攻撃を、タイミングを保ったまま移せます。</p>
+<p>作ってみて分かったのは、Unityが裏で「止まって、続きから再開する」処理を黙ってやってくれていたことです。仕組みを自分で組んだことで、コルーチンを「便利な書き方」ではなく、「ステップを順に進める仕組み」として理解できました。</p>
+<p>一方で、課題も残っています。コルーチンでは関数内の変数をそのまま後で使えましたが、Timelineでは処理がラムダに分かれるため、後のステップで使う弾のデータをメンバ変数に出す必要があります。攻撃を増やすたびにメンバ変数が増えるので、まとめて持つ仕組みを考える余地があります。</p><div class="nav"><span></span><span><a href="link-bullet.html">次:リンク弾の設計 →</a></span></div></main></body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>当たり判定管理:Enter / Stay / Exit を自作する | 鈴木Works</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css"></head><body>
+<div class="top"><a href="../index.html#articles">← 鈴木Works に戻る</a></div>
+<main><p class="lead" style="margin:0">3DdanmakuAction 解説記事</p><h1>当たり判定管理:Enter / Stay / Exit を自作する</h1><p class="lead">UnityのOnCollisionEnter / Stay / Exitに当たる仕組みを、DirectX版で自作した解説です。</p>
+<h2>課題</h2>
+<p>Unityは物理エンジンが当たり判定を行い、衝突の開始・継続・終了をコールバックで教えてくれます。DirectX(DxLib)にはその仕組みがないため、判定と通知の両方を自分で作る必要がありました。</p>
+<h2>考え方</h2>
+<p>判定は形の組み合わせごとに関数を分け、通知は「前フレームで当たっていたか」を覚えておくことで作ります。</p>
+<p>今当たっている、前は当たっていない → <code>Enter</code>。今も前も当たっている → <code>Stay</code>。今は当たっていない、前は当たっていた → <code>Exit</code>。</p>
+<h2>判定:箱と球</h2>
+<p>箱(Cube)と球(Sphere)の判定は、箱の範囲に球の中心を押し込んで、箱の上で球の中心に最も近い点を求め、その点と球の中心の距離を半径と比べます。</p>
+<pre>float cx = fmaxf(box.x - halfX, fminf(sphere.x, box.x + halfX));  <b>// x方向の最近接点</b>
+float cy = fmaxf(box.y - halfY, fminf(sphere.y, box.y + halfY));
+float cz = fmaxf(box.z - halfZ, fminf(sphere.z, box.z + halfZ));
+
+float dx = cx - sphere.x, dy = cy - sphere.y, dz = cz - sphere.z;
+return dx*dx + dy*dy + dz*dz &lt;= sphere.radius * sphere.radius; <b>// 平方のまま比べる</b></pre>
+<p>距離は平方根を取らず、2乗のまま半径の2乗と比べています。平方根の計算を省くためです。箱同士(AABB)、球同士も同じ作りで、箱と箱は各軸の中心の差と、半分の大きさの合計を比べます。</p>
+<h2>通知:前フレームの結果を覚える</h2>
+<p>物体を登録するたびに、既に登録済みの物体との組み合わせ(ペア)を作り、ペアごとに前フレームの結果(<code>wasColliding</code>)を持たせます。</p>
+<pre>for (auto&amp; p : mixedPairs_) {
+    bool hit = CheckCubeSphere(*p.cube, *p.sphere);
+    FireCallbacks(hit, <b>p.wasColliding</b>, p.cube, p.sphere);
+    p.wasColliding = hit;   <b>// 次のフレームのために記録</b>
+}</pre>
+<h2>結果と振り返り</h2>
+<p>Unityのコールバックと同じ感覚で、当たったとき・当たり続けているとき・離れたときの処理を書けるようになりました。一方で、ペアは登録した物体の全組み合わせ分だけ増えるため、物体が増えると判定の数も増えます。弾は数が多いので、この仕組みでは扱わず、弾自身がプレイヤーとの判定を行っています。</p><div class="nav"><span><a href="link-bullet.html">← 前:リンク弾</a></span><span></span></div></main></body></html>

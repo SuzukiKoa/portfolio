@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>リンク弾を、ポインタではなくIDで管理する | 鈴木Works</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css"></head><body>
+<div class="top"><a href="../index.html#articles">← 鈴木Works に戻る</a></div>
+<main><p class="lead" style="margin:0">3DdanmakuAction 解説記事</p><h1>リンク弾を、ポインタではなくIDで管理する</h1><p class="lead">弾と弾を線でつなぐ「リンク弾」で、弾が消えても落ちないようにした設計の解説です。</p>
+<h2>課題</h2>
+<p>リンク弾は、2つの弾の間に線を引き、弾が動くと線も追従します。弾は時間経過や画面外で消えるため、線が弾を指す生ポインタを持っていると、弾が消えた後に参照して不正なメモリアクセスになる危険があります。Unityではnullチェックで済んだ部分です。</p>
+<h2>考え方</h2>
+<p>線は弾そのものではなく、<strong>弾のID(番号)</strong>だけを持ちます。毎フレーム、BulletManagerにIDで弾を探してもらい、見つかれば位置を追従、見つからなければ線も消す、という流れにしました。</p>
+<h2>実装</h2>
+<pre>bool BulletLinkLine::UpdateLine(BulletManager&amp; manager) {
+    BulletBase* bulletA = manager.<b>FindById</b>(idA_);
+    BulletBase* bulletB = manager.<b>FindById</b>(idB_);
+
+    <b>// どちらかが消えていたら線も消す</b>
+    if (!bulletA || !bulletB) { isAlive_ = false; return false; }
+
+    posStart_ = bulletA-&gt;sphere.transform.position;
+    posEnd_   = bulletB-&gt;sphere.transform.position;
+    return true;
+}</pre>
+<p>弾の管理側では、弾を<code>std::unique_ptr</code>で所有し、生成するたびに連番のIDを振ります。<code>FindById</code>は、IDが一致して、かつ生きている弾だけを返します。</p>
+<h2>つなぐ弾をまとめる仕組み</h2>
+<p>ボスの攻撃側では、撃った弾を順に集めて、隣同士をつなぎます。集めたリストは、使い終わったら必ず空にしたいので、スコープに入ると空にし、抜けると空にするクラス(BulletCollectScope)を作りました。</p>
+<pre>{
+    BulletCollectScope scope(this);
+    Shot(...); Shot(...);
+    <b>LinkCollectedBullets();</b>   <b>// 隣同士の弾をリンクでつなぐ</b>
+}   <b>// スコープを抜けると、集めたリストが空になる</b></pre>
+<p>「空にし忘れ」が起きない形にするための、C++のデストラクタを使った書き方です。</p>
+<h2>結果と振り返り</h2>
+<p>リンク線は、両端の弾が消えた瞬間に一緒に消え、弾が動けば追従します。弾を直接持たず、IDで引く形にしたことで、寿命の違うオブジェクト同士の参照を安全に保てました。</p><div class="nav"><span><a href="timeline.html">← 前:Timeline</a></span><span><a href="collision.html">次:当たり判定 →</a></span></div></main></body></html>
