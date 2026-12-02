@@ -31,4 +31,5 @@
 }   <b>// スコープを抜けると、集めたリストが空になる</b></pre>
 <p>「空にし忘れ」が起きない形にするための、C++のデストラクタを使った書き方です。</p>
 <h2>結果と振り返り</h2>
-<p>リンク線は、両端の弾が消えた瞬間に一緒に消え、弾が動けば追従します。弾を直接持たず、IDで引く形にしたことで、寿命の違うオブジェクト同士の参照を安全に保てました。</p><div class="nav"><span><a href="timeline.html">← 前:Timeline</a></span><span><a href="collision.html">次:当たり判定 →</a></span></div></main></body></html>
+<p>リンク線は、両端の弾が消えた瞬間に一緒に消え、弾が動けば追従します。弾を直接持たず、IDで引く形にしたことで、寿命の違うオブジェクト同士の参照を安全に保てました。</p><h2>コード</h2>
+<p>DirectX版の実装：<a href="https://github.com/SuzukiKoa/portfolio-works/blob/main/3ddanmaku-action/code/directx/BulletLinkLine.h">BulletLinkLine.h</a> / <a href="https://github.com/SuzukiKoa/portfolio-works/blob/main/3ddanmaku-action/code/directx/BulletLinkLine.cpp">BulletLinkLine.cpp</a>、IDの発行は <a href="https://github.com/SuzukiKoa/portfolio-works/blob/main/3ddanmaku-action/code/directx/BulletManager.h">BulletManager.h</a> / <a href="https://github.com/SuzukiKoa/portfolio-works/blob/main/3ddanmaku-action/code/directx/BulletManager.cpp">BulletManager.cpp</a>（公開リポジトリ）</p><div class="nav"><span><a href="timeline.html">← 前:Timeline</a></span><span><a href="collision.html">次:当たり判定 →</a></span></div></main></body></html>

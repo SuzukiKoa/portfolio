@@ -27,4 +27,5 @@ return dx*dx + dy*dy + dz*dz &lt;= sphere.radius * sphere.radius; <b>// 平方�
     p.wasColliding = hit;   <b>// 次のフレームのために記録</b>
 }</pre>
 <h2>結果と振り返り</h2>
-<p>Unityのコールバックと同じ感覚で、当たったとき・当たり続けているとき・離れたときの処理を書けるようになりました。一方で、ペアは登録した物体の全組み合わせ分だけ増えるため、物体が増えると判定の数も増えます。弾は数が多いので、この仕組みでは扱わず、弾自身がプレイヤーとの判定を行っています。</p><div class="nav"><span><a href="link-bullet.html">← 前:リンク弾</a></span><span></span></div></main></body></html>
+<p>Unityのコールバックと同じ感覚で、当たったとき・当たり続けているとき・離れたときの処理を書けるようになりました。一方で、ペアは登録した物体の全組み合わせ分だけ増えるため、物体が増えると判定の数も増えます。弾は数が多いので、この仕組みでは扱わず、弾自身がプレイヤーとの判定を行っています。</p><h2>コード</h2>
+<p>DirectX版の実装：<a href="https://github.com/SuzukiKoa/portfolio-works/blob/main/3ddanmaku-action/code/directx/CollisionManager.h">CollisionManager.h</a> / <a href="https://github.com/SuzukiKoa/portfolio-works/blob/main/3ddanmaku-action/code/directx/CollisionManager.cpp">CollisionManager.cpp</a>（公開リポジトリ）</p><div class="nav"><span><a href="link-bullet.html">← 前:リンク弾</a></span><span></span></div></main></body></html>

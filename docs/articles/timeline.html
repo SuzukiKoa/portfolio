@@ -38,4 +38,5 @@ timeline_.<b>Wait</b>(0.5f);</pre>
 <h2>結果と振り返り</h2>
 <p>ボス3体の全ての攻撃を、この書き方で再現できました。Unity版とDX版で攻撃の流れの見た目がほぼ同じなので、Unityで調整した攻撃を、タイミングを保ったまま移せます。</p>
 <p>作ってみて分かったのは、Unityが裏で「止まって、続きから再開する」処理を黙ってやってくれていたことです。仕組みを自分で組んだことで、コルーチンを「便利な書き方」ではなく、「ステップを順に進める仕組み」として理解できました。</p>
-<p>一方で、課題も残っています。コルーチンでは関数内の変数をそのまま後で使えましたが、Timelineでは処理がラムダに分かれるため、後のステップで使う弾のデータをメンバ変数に出す必要があります。攻撃を増やすたびにメンバ変数が増えるので、まとめて持つ仕組みを考える余地があります。</p><div class="nav"><span></span><span><a href="link-bullet.html">次:リンク弾の設計 →</a></span></div></main></body></html>
+<p>一方で、課題も残っています。コルーチンでは関数内の変数をそのまま後で使えましたが、Timelineでは処理がラムダに分かれるため、後のステップで使う弾のデータをメンバ変数に出す必要があります。攻撃を増やすたびにメンバ変数が増えるので、まとめて持つ仕組みを考える余地があります。</p><h2>コード</h2>
+<p>DirectX版の実装：<a href="https://github.com/SuzukiKoa/portfolio-works/blob/main/3ddanmaku-action/code/directx/TimeLine.h">TimeLine.h</a> / <a href="https://github.com/SuzukiKoa/portfolio-works/blob/main/3ddanmaku-action/code/directx/TimeLine.cpp">TimeLine.cpp</a>（公開リポジトリ）</p><div class="nav"><span></span><span><a href="link-bullet.html">次:リンク弾の設計 →</a></span></div></main></body></html>
