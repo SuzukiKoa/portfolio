@@ -59,20 +59,20 @@ footer{background:var(--ink);color:#B8C3D9;padding:32px 0;font-size:.88rem}
 <!-- TODO: GitHubのURLを設定 -->
 <a class="btn fill" href="https://github.com/suzukikoa" target="_blank" rel="noopener">GitHub</a>
 <a class="btn" href="#works">作品を見る</a></div>
-<div class="kv"><img src="images/keyvisual.webp" alt="3DdanmakuActionのキービジュアル。立方体のボスと、シアンの自機、赤い弾幕" width="1200" height="675"><div class="kvt"><span>3D BULLET-HELL ACTION</span><b>3DdanmakuAction</b></div></div>
+<div class="kv"><img src="images/keyvisual.webp" alt="3DdanmakuActionのキービジュアル。輝く結晶のボスと、リング状の弾幕" width="1200" height="675"><div class="kvt"><span>3D BULLET-HELL ACTION</span><b>3DdanmakuAction</b></div></div>
 </div></div>
 
 <section id="about"><div class="wrap">
 <h2>About</h2>
 <div class="grid">
 <div class="card"><h3>自己紹介</h3>
-<p>鈴木 瑚亜(Koa Suzuki)。北海道在住。日本工学院北海道専門学校 ITスペシャリスト科 ゲーム専攻の3年で、ゲームプログラマーを志望しています。研究テーマは「DirectXを用いたゲーム開発」で、Unityで作ったゲームをDirectX環境へ移すことで、描画や処理の中身を学んできました。</p></div>
+<p>鈴木 瑚亜(Koa Suzuki)。北海道在住。日本工学院北海道専門学校 ITスペシャリスト科 ゲーム専攻の3年で、ゲームプログラマーを志望しています。研究テーマは「DirectXを用いたゲーム開発」で、Unityで作ったゲームをDirectX環境へ移すことで、描画や処理の中身を学んできました。作るだけでなく仕組みを説明できることを重視しており、技術的な工夫は技術記事として文章化して公開しています。</p></div>
 </div></div></section>
 
 <section id="skills" style="background:#fff;border-block:2px solid var(--line)"><div class="wrap">
 <h2>Skills</h2>
 <div class="grid g3">
-<div class="card"><h3>言語</h3><p><span class="tag">C#</span><span class="tag">C++</span></p><p class="sub">ゲーム制作で1〜2年使用。基本的なゲームを制作できます。</p></div>
+<div class="card"><h3>言語</h3><p><span class="tag">C#</span><span class="tag">C++</span></p><p class="sub">C#はUnityでのゲーム制作に使用し、完成作を公開しています。C++は、Unity製ゲームをDirectX (DxLib) へ移植し、コルーチン相当の仕組み（Timeline）などを自作するために使用しています。</p></div>
 <div class="card"><h3>ツール</h3><p><span class="tag">Unity</span><span class="tag">DirectX(DxLib)</span><span class="tag">Git / GitHub</span></p><p class="sub">Unityで仕様を検証し、DirectXで作り直す開発に使用。</p></div>
 <div class="card"><h3>資格</h3><p class="sub">基本情報技術者試験 合格<br>情報検定 情報活用試験 3〜1級<br>情報検定 情報システム試験(基本 / プログラミング / システムデザイン)</p></div>
 </div></div></section>
@@ -81,7 +81,7 @@ footer{background:var(--ink);color:#B8C3D9;padding:32px 0;font-size:.88rem}
 <h2>Works</h2>
 <div class="card">
 <h3 style="font-size:1.4rem">3DdanmakuAction(3D弾幕アクション)</h3>
-<div class="meta"><span>担当:企画・設計・コーディング・デザイン</span><span>Unity版:2025年5月〜2026年7月 / DirectX版:2025年9月〜</span></div>
+<div class="meta"><span>担当:企画・設計・コーディング・デザイン（個人制作）</span><span>Unity版:2025年5月〜 / DirectX版:2025年9月〜</span></div>
 <p>ボスを画面中央、プレイヤーを画面下に置き、3D空間を動き回って弾幕を避けながら殴るアクションゲーム。ボスは3体で、それぞれ複数の弾幕パターンを持ちます。</p>
 <div style="margin-top:14px"><span class="tag">Unity / C#</span><span class="tag">DirectX(DxLib) / C++</span><span class="tag">GitHub</span></div>
 
@@ -95,7 +95,7 @@ footer{background:var(--ink);color:#B8C3D9;padding:32px 0;font-size:.88rem}
 <li>プレイヤーの全アクション(移動・ジャンプ・ダッシュ・攻撃・無敵・ノックバック)</li>
 <li>ボス3体と全攻撃パターン(通常弾、ロング弾、リンク弾、予測線)</li>
 <li>当たり判定管理、カメラ、影つきの床描画、ゲージUI、シーン管理、サウンド</li>
-<li>未対応:床の質感(ノーマルマップ)など描画の一部</li></ul>
+</ul>
 
 <p class="lbl">タイトル・セレクト画面</p>
 <div class="grid shots dx" style="grid-template-columns:repeat(2,1fr)"><img src="images/title.webp" alt="タイトル画面。Startボタン" loading="lazy"><img src="images/select.webp" alt="ボスセレクト画面。1・2・3のボタン" loading="lazy"></div>
