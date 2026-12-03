@@ -71,8 +71,8 @@ footer{background:var(--ink);color:#B8C3D9;padding:32px 0;font-size:.88rem}
 <section id="skills" style="background:#fff;border-block:2px solid var(--line)"><div class="wrap">
 <h2>Skills</h2>
 <div class="grid g3">
-<div class="card"><h3>言語</h3><p><span class="tag">C#</span><span class="tag">C++</span></p><p class="sub">C#はUnityでのゲーム制作に使用し、完成作を公開しています。C++は、Unity製ゲームをDirectX (DxLib) へ移植し、コルーチン相当の仕組み（Timeline）などを自作するために使用しています。</p></div>
-<div class="card"><h3>ツール</h3><p><span class="tag">Unity</span><span class="tag">DirectX(DxLib)</span><span class="tag">Git / GitHub</span></p><p class="sub">Unityで仕様を検証し、DirectXで作り直す開発に使用。</p></div>
+<div class="card"><h3>言語</h3><p><span class="tag">C#</span><span class="tag">C++</span></p><p class="sub">C#はUnityでのゲーム制作に使用し、完成作を公開しています。C++は、Unity製ゲームをDirectX (DxLib) へ移植し、コルーチン相当の仕組み（Timeline）などを自作するために使用しています。どちらも、リファレンスを参照しながら実装できるレベルです。</p></div>
+<div class="card"><h3>ツール</h3><p><span class="tag">Unity</span><span class="tag">DirectX(DxLib)</span><span class="tag">Git / GitHub</span></p><p class="sub">Unityで仕様を検証し、DirectXで作り直す開発に使用。Git / GitHubは2年次から使用し、担当教員との進捗報告に合わせて週1回程度Pushしています。機能実装時にはブランチを分ける場合があります。</p></div>
 <div class="card"><h3>資格</h3><p class="sub">基本情報技術者試験 合格<br>情報検定 情報活用試験 3〜1級<br>情報検定 情報システム試験(基本 / プログラミング / システムデザイン)</p></div>
 </div></div></section>
 
@@ -104,6 +104,7 @@ footer{background:var(--ink);color:#B8C3D9;padding:32px 0;font-size:.88rem}
 <img src="images/unity-5.webp" alt="Unity版のプレイ画面5" loading="lazy"><img src="images/unity-6.webp" alt="Unity版のプレイ画面6" loading="lazy"><img src="images/unity-7.webp" alt="Unity版のプレイ画面7" loading="lazy"></div>
 <p class="lbl">プレイ動画（Boss1：水色の水晶）</p>
 <video controls preload="none" poster="images/boss1-poster.webp" style="width:100%;border-radius:8px" src="videos/boss1.mp4"></video>
+<p class="sub" style="margin-top:10px">目的：円形フィールドでボスの弾幕を避けながら、近接攻撃でボスを倒す。操作：移動 WASD／攻撃 マウス左クリック／ジャンプ Space／ダッシュ Shift（ダッシュ中は無敵、スタミナを消費）。見てほしい点：ボスの弾幕パターンと、ダッシュの無敵を使った回避です。</p>
 <p class="lbl">DirectX版</p>
 <div class="grid shots dx">
 <img src="images/dx-1.webp" alt="DirectX版のプレイ画面。弾の海と赤い予測線" loading="lazy"><img src="images/dx-2.webp" alt="DirectX版のプレイ画面。ロング弾" loading="lazy"><img src="images/dx-3.webp" alt="DirectX版のプレイ画面。リンク弾" loading="lazy"></div>
@@ -114,7 +115,7 @@ footer{background:var(--ink);color:#B8C3D9;padding:32px 0;font-size:.88rem}
 <div class="card" style="margin-bottom:20px">
 <h3>Unityのコルーチンを、DirectXで自前実装した</h3>
 <p><strong>課題:</strong>Unityの弾幕は、コルーチンの<code>yield return</code>で「撃つ→待つ→撃つ」と書いていました。DirectX(C++)にはこの仕組みがなく、そのままでは移植できませんでした。</p>
-<p><strong>対応:</strong>仕組みを読み解き、「実行する(Do)」と「待つ(Wait)」の2種類のステップを並べ、毎フレームのUpdateで進めるTimelineクラスに置き換えました。Doは即座に消化し、Waitに当たったら時間が経つまでそこで止まります。</p>
+<p><strong>対応:</strong>仕組みを読み解き、「実行する(Do)」と「待つ(Wait)」の2種類のステップを並べ、毎フレームのUpdateで進めるTimelineクラスに置き換えました。Doは即座に消化し、Waitに当たったら時間が経つまでそこで止まります。Waitで余った時間は次のステップへ引き継ぐ形にしており、フレームレートによるタイミングのずれを抑えています。</p>
 <p><strong>結果:</strong>ボス3体の攻撃を、Unity版とほぼ同じ書き方で再現できました。</p>
 <p class="lbl">Unity版(コルーチン)</p>
 <pre><b>yield return</b> new WaitForSeconds(0.5f);
@@ -125,14 +126,16 @@ NWayShot(5, 30f, 0f, d1);
 timeline_.<b>Do</b>([this]() { NWayShot(5, 30.0f, 0.0f, *sanbaiD1_); });
 timeline_.<b>Wait</b>(0.5f);</pre>
 <p class="lbl">Timeline::Update(抜粋)</p>
-<pre>while (currentStep_ &lt; steps_.size()) {
+<pre>float timeLeft = deltaTime;   <b>// このフレームで使える時間</b>
+while (currentStep_ &lt; steps_.size()) {
     Step&amp; step = steps_[currentStep_];
     if (step.type == StepType::Action) {      <b>// Doは即実行して次へ</b>
         step.action(); currentStep_++;
     } else {
-        timer_ += deltaTime;                  <b>// Waitは時間が経つまで待つ</b>
-        if (timer_ &gt;= step.duration) { timer_ = 0.0f; currentStep_++; }
-        else break;
+        float need = step.duration - timer_;  <b>// Wait完了まであと何秒か</b>
+        if (timeLeft &lt; need) { timer_ += timeLeft; break; }
+        timeLeft -= need;                     <b>// 余った時間は次のステップへ引き継ぐ</b>
+        timer_ = 0.0f; currentStep_++;
     }
 }</pre></div>
 
